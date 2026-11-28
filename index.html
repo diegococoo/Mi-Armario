@@ -1304,7 +1304,7 @@ function shoe2(id){
   const shaft=z.k==='boot'||z.k==='hi';
   let s='';
   if(z.k==='sandal'){return `<path d="M-20,284 Q0,290 21,282 L22,292 Q0,300 -21,295Z" fill="#6B4A30" ${ST}/><path d="M-14,272 L14,272 M-16,280 L16,280" stroke="${z.c}" stroke-width="4" stroke-linecap="round"/>`;}
-  s+=shaft?`<path d="M-16,244 L15,244 L17,266 Q22,276 21,290 Q0,298 -20,292 Q-23,278 -16,262Z" fill="${z.c}" ${ST}/>`:`<path d="M-17,266 L17,266 Q22,276 21,288 Q0,296 -20,290 Q-23,278 -17,266Z" fill="${z.c}" ${ST}/>`;
+  s+=shaft?`<path d="M-15,242 L14,242 L17,266 Q22,276 21,290 Q0,298 -20,292 Q-23,278 -16,262Z" fill="${z.c}" ${ST}/>`:`<path d="M-17,266 L17,266 Q22,276 21,288 Q0,296 -20,290 Q-23,278 -17,266Z" fill="${z.c}" ${ST}/>`;
   if(z.k==='clog'){return `<path d="M-17,268 L14,268 Q22,278 21,288 Q0,294 -20,288 Q-23,278 -17,268Z" fill="${z.c}" ${ST}/><rect x="-17" y="270" width="30" height="5" fill="${shade(z.c,-.2)}"/><rect x="6" y="269" width="5" height="7" fill="none" stroke="#8A6A3A" stroke-width="1.2"/><path d="M-21,286 Q0,293 22,284 L22,292 Q0,300 -21,295Z" fill="#C9A673" ${ST}/><path d="M-21,293 Q0,300 22,291" stroke="#4A3322" stroke-width="2" fill="none"/>`;}
   if(z.k==='esploafer')s+=`<path d="M-21,286 Q0,293 22,284 L22,293 Q0,301 -21,295Z" fill="#8C7A4E" ${ST}/><path d="M-12,279 Q0,272 12,279" stroke="${shade(z.c,-.3)}" stroke-width="1.2" fill="none"/>`;
   if(z.k==='esp')s+=`<path d="M-21,286 Q0,293 22,284 L22,293 Q0,301 -21,295Z" fill="#C9A66B" ${ST}/><path d="M-18,290 L20,288" stroke="#9C7B45" stroke-width="1" stroke-dasharray="2 1.5"/>`;
@@ -1356,6 +1356,7 @@ function figure(o,vars,ghost){
  const clipB=has('m')&&o.m&&o.b;
  let s=clipB?`<defs><clipPath id="${fid}b"><rect x="49" y="-16" width="102" height="160"/></clipPath></defs>`:'';
  s+=o.k?sock2(o.k):g('k');
+ const hiSh=!!(o.s&&o.p&&['boot','hi'].includes(kindOf(o.s))&&!(isCU(o.p)&&CU[o.p].pk==='short'));
  s+=o.p?pantDraw(o.p):g('p');
  TUCKV=(o.b&&topType('b',o.b)==='shirt')?(has('m')&&o.m?(tuck?'hid':'outm'):(o.p?(tuck?'in':'out'):null)):null;
  s+=o.b?(clipB?`<g clip-path="url(#${fid}b)">${baseSVG(o.b)}</g>`:baseSVG(o.b)):g('b');
@@ -1366,6 +1367,7 @@ function figure(o,vars,ghost){
  if(has('c'))s+=o.c?coatSVG(o.c):g('c');
  if(has('w')&&o.w&&o.w!=='none'&&o.p&&!has('c')){const tm=has('m')&&o.m?topType('m',o.m):null;const tb=o.b?topType('b',o.b):null;if(!tm&&tb==='shirt'&&tuck)s+=beltDraw(o.w,55,134,90);}
  s+=o.s?shoe2(o.s):g('s');
+ if(hiSh)s+=`<defs><clipPath id="${fid}h"><rect x="40" y="226" width="120" height="34"/></clipPath></defs><g clip-path="url(#${fid}h)">${pantDraw(o.p)}</g>`;
  return `<svg viewBox="0 -16 200 318" role="img" aria-label="Conjunto">${s}</svg>`;
 }
 function beltDraw(id,x0,y0,w){
