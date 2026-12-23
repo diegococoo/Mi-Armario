@@ -334,6 +334,7 @@ const T={
  teeEme:{n:'Camiseta blanca EMESTUDIOS',t:'tee',c:'#F6F4EE',p:'#222'},
  sudBur:{n:'Sudadera burdeos EME',t:'sweat',c:'#7C2232',p:'#F2F2F2'},
  sudBecay:{n:'Sudadera azul acero BECAY',t:'sweat',c:'#4D6A85'},
+ polosudYuxV:{n:'Polo-sudadera YUXUS verde',t:'polosweat',c:'#79827A',tag:1},
  polosudBic:{n:'Polo-sudadera oliva y amarillo',t:'polosweat',c:'#A8A56A',c2:'#F1E7A8'},
  teeVerdoso:{n:'Camiseta gris verdoso EME',t:'tee',c:'#6B6E66'},
  hPerla:{n:'Capucha gris perla logo rojo',t:'hoodie',c:'#B9C0C6',p:'#C7302E'},
@@ -442,6 +443,7 @@ function topSVG(t){
  if(t.t==='hoodie') s+=`<path d="M94,32 L93,56 M106,32 L107,56" stroke="${shade(c,.55)}" stroke-width="2" stroke-linecap="round"/><path d="M68,98 L132,98 L138,124 L62,124Z" fill="none" stroke="${sh}" stroke-width="2"/>`;
  if(t.t==='zip') s+=`<path d="M80,6 L120,6 L119,20 Q100,27 81,20Z" fill="${sh}" ${ST}/><line x1="100" y1="8" x2="100" y2="127" stroke="#A7843C" stroke-width="2.2"/>`;
  if(t.t==='polosweat') s+=`<path d="M84,15 Q100,25 116,15 L104,30 L96,30Z" fill="${shade(c,-.35)}"/><rect x="96" y="30" width="8" height="24" fill="${sh}"/><circle cx="100" cy="46" r="1.6" fill="${shade(c,.6)}"/><path d="M82,14 L96,29 L88,39 L73,20Z" fill="${c}" ${ST}/><path d="M118,14 L104,29 L112,39 L127,20Z" fill="${c}" ${ST}/>`;
+ if(t.tag) s+=`<rect x="29" y="58" width="11" height="8" rx="1" transform="rotate(14 34 62)" fill="#EDE9DF" stroke="#6B6B66" stroke-width=".6"/><path d="M31,61 l6,1.5" stroke="#3A3A38" stroke-width="1"/>`;
  if(t.t==='polo') s+=`<rect x="96" y="28" width="8" height="26" fill="${sh}"/><circle cx="100" cy="36" r="1.6" fill="${shade(c,.6)}"/><circle cx="100" cy="46" r="1.6" fill="${shade(c,.6)}"/><path d="M82,14 L100,32 L89,40 L73,20Z" fill="${c}" ${ST}/><path d="M118,14 L100,32 L111,40 L127,20Z" fill="${c}" ${ST}/>`;
  if(t.p){ if(t.t==='hoodie') s+=`<rect x="80" y="62" width="40" height="9" rx="2" fill="${t.p}" opacity=".9"/>`;
           else s+=`<rect x="112" y="44" width="20" height="12" rx="3" fill="${t.p}" opacity=".9"/>`; }
@@ -505,7 +507,7 @@ const G=[
   tops:ALL.slice(),
   shoes:['spNeg','anteMarino','sl72','gazelle','superga','anteMarron','nauticos'],ban:[]}
 ];
-const FORMAL=new Set(['polosudLac','polosudYux','polosudBic','crCrem','sudCrema','sudPerla','sudBlanca']);
+const FORMAL=new Set(['polosudLac','polosudYux','polosudYuxV','polosudBic','crCrem','sudCrema','sudPerla','sudBlanca']);
 const PREF={formal:['anteMarron','nauticos','anteMarino','spGris','gazelle','spNeg','sl72','nb327','superga'],
  tee:['spNeg','gazelle','spGris','superga','sl72','nb327','nikeGris','nb2002','vomero','anteMarron','anteMarino','nauticos'],
  hoodie:['nb2002','vomero','nb327','sl72','spNeg','superga','gazelle','nikeGris','spGris','anteMarron'],
@@ -514,7 +516,7 @@ const NOSL=new Set(['poloBur','poloGant','sudBur','poloCoral','teeCoral','hIndig
 const SOCK={teeGods:['rojo','burdeos'],teeMarron:['azul','mostaza'],teeLacMar:['verdeB','verde'],teeTommy:['rojo','burdeos'],teeFG:['crema','mostaza'],teeShed:['burdeos','mostaza'],teeVerdoso:['burdeos','mostaza'],teeYuxi:['mostaza','burdeos'],teeMalva:['burdeos','gris'],teeSalvia:['burdeos','crema'],teePerla:['crema','verdeB'],teeCorona:['rojo','mostaza'],teeGodsBl:['azulC','azul','verde'],teeEme:['verde','rojo'],teeEsnz:['burdeos','rojo'],teeCoral:['crema','marino'],
  poloCoral:['marino','crema'],poloBur:['grisDB','marinoL','mostaza'],poloGant:['grisD','marino','mostaza'],poloVB:['mostaza','marinoM'],poloEsm:['marino','crema'],poloMarLac:['rojo','mostaza'],poloTommy:['rojo','burdeos'],poloCielo:['rosa','marino'],poloGJ:['rojo','mostaza'],poloBlanco:['marinoL','verdeB'],poloRosa:['azul','marino','burdeos'],poloMenta:['crema','marino','burdeos'],
  hIndigo:['gris','crema'],hOliva:['mostaza','crema'],hMalva:['gris','burdeos'],hPerla:['rojoD','gris','burdeos'],hTopo:['rosa','gris'],hTopoOsc:['crema','mostaza'],hRLac:['mostaza','crema'],hCCW:['azulC','blanco'],hAntra:['azulC','blanco'],hGrisLav:['burdeos','mostaza'],
- polosudBic:['mostaza','crema'],sudBecay:['crema','mostaza'],sudBur:['marino','gris','mostaza'],sudIndigo:['crema','gris'],sudEmeRel:['rojo','mostaza'],polosudYux:['burdeos','mostaza'],polosudLac:['burdeos','mostaza'],sudScience:['rojo','crema'],sudCielo:['crema','marino','burdeos'],crCrem:['verdeB','burdeos','mostaza'],sudCrema:['mostaza','verdeB'],sudBlanca:['marinoL','verdeB'],sudPerla:['verdeB','burdeos']};
+ polosudBic:['mostaza','crema'],sudBecay:['crema','mostaza'],sudBur:['marino','gris','mostaza'],sudIndigo:['crema','gris'],sudEmeRel:['rojo','mostaza'],polosudYux:['burdeos','mostaza'],polosudYuxV:['burdeos','crema','mostaza'],polosudLac:['burdeos','mostaza'],sudScience:['rojo','crema'],sudCielo:['crema','marino','burdeos'],crCrem:['verdeB','burdeos','mostaza'],sudCrema:['mostaza','verdeB'],sudBlanca:['marinoL','verdeB'],sudPerla:['verdeB','burdeos']};
 const fam=k=>k.startsWith('marino')?'marino':k.startsWith('gris')?'gris':(k==='crema'||k==='blanco')?'claro':(k==='azul'||k==='azulC')?'azul':k;
 const short=z=>S[z].n.replace(/^(Adidas |Zapato de )/,'');
 function pickShoe(tk,g,i){const t=T[tk];const pref=FORMAL.has(tk)?PREF.formal:PREF[t.t==='tee'?'tee':t.t==='hoodie'?'hoodie':t.t==='polo'?'formal':'sweat'];
@@ -541,7 +543,7 @@ function cTS(t,s){
   const k=SHOEK[s],ty=T[t].t;
   if(FORMAL.has(t))return k!=='run';
   if(ty==='polo')return true;
-  if(ty==='hoodie')return k!=='formal'||['anteMarron','anteMarino','nauticos'].includes(s);
+  if(ty==='hoodie')return k!=='formal'||['anteMarron','anteMarino','anteVerde','nauticos'].includes(s);
   return true; /* camisetas y sudaderas: todo */
 }
 const REDS=new Set(['poloBur','poloGant','sudBur']);
@@ -603,6 +605,7 @@ const CO={
  hh:{n:'Helly Hansen marino',k:'tech',c:'#1C2742',fam:'marino',fz:1,red:1},
  tnfN:{n:'The North Face negra',k:'tech',c:'#1B1C1F',fam:'negro',fz:1,logo:1},
  parka:{n:'Parka Tommy Hilfiger marino',k:'parka',c:'#1A2235',fam:'marino',fz:2},
+ timber:{n:'Abrigo Timberland verde',k:'parka',c:'#857B55',fam:'oliva',fz:2,timb:1},
  rl:{n:'Cazadora Ralph Lauren beige',k:'harr',c:'#C8B48E',fam:'beige',fz:2},
  bomber:{n:'Cazadora beige claro',k:'bomber',c:'#D8CBAE',fam:'beige',fz:2},
  gaban:{n:'Gabán negro',k:'long',c:'#1E1D21',fam:'negro',fz:3,dbl:1},
@@ -613,6 +616,7 @@ const CO={
  chalMon:{n:'Chaleco Moncler marino',k:'vestp',c:'#1C2235',fam:'marino',fz:2,zip:'#2A2F3A',badge:1}
 };
 Object.assign(S,{
+ anteVerde:{n:'Zapato de ante verde Pompeii',k:'derby',c:'#575639',s:'#4A3830'},
  mocasin:{n:'Mocasines burdeos',k:'loafer',c:'#4A1820',s:'#2A1A14'},
  oxford:{n:'Oxford de ante marrón',k:'oxford',c:'#4A3324',s:'#1E1814'},
  botines:{n:'Botines marrón suela blanca',k:'boot',c:'#4B3A2E',s:'#EFE8D8'},
@@ -645,6 +649,7 @@ const SK={
  mElmo:{n:'Marino con Elmo y puño rojo',c:'#1E2A4E',pat:'motif',p:['#C8342C','#F2C230'],cf:'#C8342C',fam:'marino',acc:['rojo'],loud:1,g:'Marino'},
  mTequila:{n:'Tequila (marino, verde y naranja)',c:'#1E2A5A',pat:'motif',p:['#2F8C6E','#E2742E'],fam:'marino',acc:['verde','coral'],loud:1,g:'Marino'},
  mRombos:{n:'Rombos 3D marino, celeste y rojo',c:'#24305A',pat:'argyle',p:['#6FC0E8','#C8423A'],fam:'marino',acc:['azulclaro','rojo'],loud:1,g:'Marino'},
+ mCochesAz:{n:'Calcetines de coches',note:'azul marino, coches azules y crema',c:'#1B2F66',pat:'motif',fig:'coche',p:['#5E86C8','#F6E8D2','#C8763A'],fam:'marino',acc:['crema','azulclaro'],g:'Marino'},
  /* Negro */
  nMicro:{n:'Negro con micropuntos de colores',note:'fino, vale para vestir',c:'#16171B',pat:'micro',p:['#E2742E','#6FA8D6','#E8B92E'],fam:'negro',dress:1,g:'Negro'},
  nCachemira:{n:'Negro con cachemira celeste',c:'#17191F',pat:'motif',p:['#5FB6DA'],fam:'negro',acc:['azulclaro'],g:'Negro'},
@@ -665,7 +670,11 @@ const SK={
  gTopo:{n:'Gris topo con dibujos multicolor y puño burdeos',c:'#8A8378',pat:'motif',p:['#3E6FD8','#E8B92E','#E2582E'],cf:'#6E1F2D',fam:'gris',acc:['burdeos','azul','mostaza'],g:'Gris'},
  gDorado:{n:'Calcetines Morante',note:'gris claro, puño burdeos',c:'#AEB0B4',pat:'motif',p:['#C4C6CA'],cf:'#6E1F2D',fam:'gris',acc:['burdeos'],g:'Gris'},
  gCalMex:{n:'Gris jaspeado con calaveras y puntera azul',note:'grueso, informal',c:'#A5A7AB',pat:'motif',p:['#2E5FD0','#F2E08A'],cf:'#2E5FD0',fam:'gris',acc:['azul'],loud:1,g:'Gris'},
+ gMotos:{n:'Calcetines de motos',note:'gris oscuro, motos celestes',c:'#45464A',pat:'motif',fig:'moto',p:['#8FB6E2','#F3E3CF','#A5683A'],fam:'antracita',acc:['azulclaro','crema'],g:'Gris'},
+ gJeringas:{n:'Calcetines de jeringuillas',note:'gris con maletín y pastillas, puño marino',c:'#A7A8AB',pat:'motif',fig:'jeringa',p:['#E23A30','#F7F7F5','#5C8FE0'],cf:'#171C2E',fam:'gris',acc:['rojo','marino'],loud:1,g:'Gris'},
  /* Burdeos, rojo, verde y colores */
+ burDinos:{n:'Calcetines de dinosaurios',note:'burdeos, dinosaurios verdes',c:'#572429',pat:'motif',fig:'dino',p:['#9A9A62','#6E7044'],fam:'burdeos',acc:['oliva'],g:'Burdeos y rojo'},
+ burArdillas:{n:'Calcetines de ardillas',note:'burdeos, ardillas marrones y crema',c:'#582329',pat:'motif',fig:'ardilla',p:['#A8742C','#F6E2CB'],fam:'burdeos',acc:['marron','crema'],g:'Burdeos y rojo'},
  burLiso:{n:'Burdeos liso',c:'#6A1E28',fam:'burdeos',g:'Burdeos y rojo'},
  burCanale:{n:'Medias de canalé granate',note:'de vestir',c:'#3E1218',exec:1,fam:'burdeos',g:'Lisos y de vestir'},
  burDorado:{n:'Burdeos con dibujos dorados y puño marino',c:'#4A1A1E',pat:'motif',p:['#B9965A'],cf:'#1C2440',fam:'burdeos',acc:['mostaza','marino'],g:'Burdeos y rojo'},
@@ -702,7 +711,7 @@ const KGROUPS=['Lisos y de vestir','Marino','Negro','Gris','Marrón','Burdeos y 
 const FAM={teeGods:'negro',teeMarron:'marron',teeCoral:'coral',teeEme:'blanco',teeVerdoso:'gris',teeEsnz:'blanco',teeYuxi:'azul',teePerla:'gris',teeCorona:'blanco',teeLacMar:'marino',teeTommy:'marino',teeFG:'marino',teeShed:'gris',teeMalva:'malva',teeSalvia:'salvia',teeGodsBl:'blanco',
  poloBur:'burdeos',poloVB:'verde',poloGJ:'gris',poloGant:'burdeos',poloBlanco:'blanco',poloTommy:'marino',poloRosa:'rosa',poloCielo:'azulclaro',poloMenta:'menta',poloCoral:'coral',poloEsm:'verde',poloMarLac:'marino',
  hOliva:'oliva',hIndigo:'indigo',hRLac:'marino',hCCW:'marino',hPerla:'gris',hAntra:'antracita',hMalva:'malva',hTopo:'gris',hTopoOsc:'marron',hGrisLav:'gris',
- sudCrema:'crema',sudPerla:'gris',sudBur:'burdeos',sudBecay:'azul',sudBlanca:'blanco',sudScience:'marino',sudIndigo:'indigo',sudEmeRel:'marino',sudCielo:'azul',polosudLac:'marino',polosudYux:'azul',polosudBic:'oliva',crCrem:'crema'};
+ sudCrema:'crema',sudPerla:'gris',sudBur:'burdeos',sudBecay:'azul',sudBlanca:'blanco',sudScience:'marino',sudIndigo:'indigo',sudEmeRel:'marino',sudCielo:'azul',polosudLac:'marino',polosudYux:'azul',polosudYuxV:'salvia',polosudBic:'oliva',crCrem:'crema'};
 
 /* ---------- Marcas corregidas ---------- */
 const RENAME={teePerla:'Camiseta gris perla YUXUS',poloMarLac:'Polo marino Solera',poloVB:'Polo verde botella Lacoste',poloCielo:'Polo azul cielo El Ganso',poloMenta:'Polo menta Scalpers',poloGJ:'Polo gris El Ganso',
@@ -830,12 +839,12 @@ const KNITS=['knitAntra','knitGanso','knitSPG','knitPico'];
 const ZIPS=['zipMar','zipIndigo','zipRL','zipLav'];
 const JACKS=['cardi','burb'];
 const PSHIRTS=['psRosa','psSalvia','psGant'];
-const COATS=['parka','hh','tnfP','tnfN'];
+const COATS=['parka','timber','hh','tnfP','tnfN'];
 const MIDSEASON=['rl','bomber'];
 const VESTS=['chalVerde','chalPC','chalMon'];
 const DRESSCOATS=['gaban','gabardina'];
 const SUMMERSH=['espMar','espBeige','espOliva','zueco','nwAzul'];
-const SHOES2=['anteMarron','anteMarino','nauticos','mocasin','oxford','oxfordNeg',...SUMMERSH,'botines','blazer','sl72','spNeg','gazelle','spGris','superga','nb327','nb2002','vomero','nikeGris'];
+const SHOES2=['anteMarron','anteMarino','anteVerde','nauticos','mocasin','oxford','oxfordNeg',...SUMMERSH,'botines','blazer','sl72','spNeg','gazelle','spGris','superga','nb327','nb2002','vomero','nikeGris'];
 const BASEDOM={p:PANTS.slice(),b:[...TEES,...POLOS,...SHIRTS],m:[...HOODS,'hAbercrombie',...SWEATS,'sudSolera','sudMakarthy',...KNITS,...ZIPS,...JACKS,...PSHIRTS],c:[...COATS,'napa',...DRESSCOATS,...MIDSEASON,...VESTS],s:SHOES2,k:Object.keys(SK),w:Object.keys(BE)};
 let DOM={};
 const VNAME={p:'Pantalón',b:'Camiseta, polo o camisa',m:'Sudadera, jersey o cremallera',c:'Abrigo o chaleco',s:'Calzado',k:'Calcetín',w:'Cinturón'};
@@ -848,7 +857,7 @@ const MODES=[
 /* ---------- Temporada, ocasión y tiempo ---------- */
 const SEASON={};
 [...HOODS,'hAbercrombie',...SWEATS,'sudSolera','sudMakarthy',...KNITS,...ZIPS,...JACKS,'hh','tnfP','tnfN','botines'].forEach(id=>SEASON[id]='fresco');
-SEASON.parka='frio';SUMMERSH.forEach(id=>SEASON[id]='verano');SEASON.blazer='fresco';SEASON.oxford='fresco';VESTS.forEach(id=>SEASON[id]='fresco');SEASON.gaban='fresco';SEASON.gabardina='fresco';SEASON.napa='fresco';SEASON.rl='fresco';SEASON.bomber='fresco';SEASON.none='verano';
+SEASON.parka='frio';SEASON.timber='frio';SUMMERSH.forEach(id=>SEASON[id]='verano');SEASON.blazer='fresco';SEASON.oxford='fresco';VESTS.forEach(id=>SEASON[id]='fresco');SEASON.gaban='fresco';SEASON.gabardina='fresco';SEASON.napa='fresco';SEASON.rl='fresco';SEASON.bomber='fresco';SEASON.none='verano';
 Object.entries(SK).forEach(([id,o])=>{if(o.xmas)SEASON[id]='frio';else if(o.warm)SEASON[id]='fresco';});
 const seasonOf=id=>isCU(id)?CU[id].season:(SEASON[id]||'all');
 const WX={
@@ -898,11 +907,11 @@ function fzTop(v,id){
  if(NM[id])return NM[id].fz;
  const t=T[id].t;return {tee:1,hoodie:1,polo:2,sweat:2,polosweat:2,zip:2}[t];
 }
-const SHOEFZ={nb327:1,nb2002:1,vomero:1,nikeGris:1,oxfordNeg:3,espMar:2,espBeige:2,espOliva:2,zueco:1,nwAzul:2,sl72:2,spNeg:2,gazelle:2,spGris:2,superga:2,blazer:2,anteMarron:2,anteMarino:2,nauticos:2,botines:2,mocasin:3,oxford:3};
+const SHOEFZ={nb327:1,nb2002:1,vomero:1,nikeGris:1,oxfordNeg:3,espMar:2,espBeige:2,espOliva:2,zueco:1,nwAzul:2,sl72:2,spNeg:2,gazelle:2,spGris:2,superga:2,blazer:2,anteMarron:2,anteMarino:2,anteVerde:2,nauticos:2,botines:2,mocasin:3,oxford:3};
 const shoeFz=s=>isCU(s)?CU[s].fz:SHOEFZ[s];
 const pantFz=p=>isCU(p)?CU[p].fz:PANTFZ[p];
 function fzOf(v,id){if(v==='w')return isCU(id)?CU[id].fz:BE[id].fz;if(v==='p')return pantFz(id);if(v==='s')return shoeFz(id);if(v==='k')return 2;return fzTop(v,id);}
-Object.assign(SHOEK,{oxfordNeg:'formal',mocasin:'formal',oxford:'formal',botines:'boot',blazer:'terr'});
+Object.assign(SHOEK,{anteVerde:'formal',oxfordNeg:'formal',mocasin:'formal',oxford:'formal',botines:'boot',blazer:'terr'});
 const kindOf=s=>isCU(s)?CU[s].sk:S[s].k;
 const SUMMERSHOE=s=>['esp','esploafer','sandal'].includes(kindOf(s));
 const NOSOCKOK=s=>SUMMERSHOE(s)||['mocasin','nauticos','superga'].includes(s)||['loafer','derby','terr','canvas','clog'].includes(kindOf(s));
@@ -911,6 +920,7 @@ const NOSOCKOK=s=>SUMMERSHOE(s)||['mocasin','nauticos','superga'].includes(s)||[
 const PBAN={dustin:[],denim:[],negro:[],wrangler:['azul','azulclaro','indigo','petroleo'],levis:['azulclaro'],levisB:['azulclaro'],leeClaro:['azulclaro'],dustinClaro:['azulclaro'],grisaceo:['azulclaro'],
  leeGris:['gris'],cMarino:['marino'],cCamel:['camel','marron','coral','beige'],cBeige:['beige','crema'],cCrudo:['beige','crema','blanco'],cAcero:['azulclaro','azul','indigo'],cGris:['gris']};
 const NEWSHOEPANT={
+ anteVerde:['dustin','denim','negro','wrangler','leeGris','levis','levisB','leeClaro','dustinClaro','grisaceo','cMarino','cCamel','cBeige','cCrudo','cAcero','cGris','v_vestBe'],
  mocasin:['dustin','denim','negro','leeGris','cMarino','cCamel','cBeige','cCrudo','cAcero','cGris','levis','levisB','leeClaro','dustinClaro','grisaceo'],
  oxford:['dustin','denim','negro','cMarino','cCamel','cBeige','cAcero','cGris'],
  botines:['dustin','denim','negro','wrangler','leeGris','levis','levisB','leeClaro','dustinClaro','grisaceo','cMarino','cCamel','cBeige','cGris'],
@@ -980,12 +990,12 @@ function sockShoe(s,k){
  const kf=famOf('k',k);
  if(shoeFz(s)===1&&(K2.loud||k==='invis'))return false;
  if(K2.warm&&kindOf(s)==='run')return false;
- if(k==='invis'&&!NOSOCKOK(s)&&!['anteMarron','anteMarino'].includes(s))return false;
+ if(k==='invis'&&!NOSOCKOK(s)&&!['anteMarron','anteMarino','anteVerde'].includes(s))return false;
  return true;
 }
 function pantShoe(p,s){
  if(DRESSP.has(p)||(isCU(p)&&CU[p].type==='vestir')){
-  const okS=isCU(s)?['zapato','mocasines','botin'].includes(CU[s].sk):['anteMarron','anteMarino','nauticos','mocasin','oxford','oxfordNeg','botines'].includes(s);
+  const okS=isCU(s)?['zapato','mocasines','botin'].includes(CU[s].sk):['anteMarron','anteMarino','anteVerde','nauticos','mocasin','oxford','oxfordNeg','botines'].includes(s);
   if(!okS)return false;
   const pf=famOf('p',p),sf=famOf('s',s);
   return !(pf===sf&&ACC.has(pf));
@@ -1281,7 +1291,8 @@ function coatDraw(o){
  if(o.k==='tech')s+=`<path d="M94,40 V${L} M106,40 V${L}" stroke="${sh}" stroke-width="1.4"/>`;
  if(o.red)s+=`<rect x="90" y="44" width="4" height="8" fill="#C8302B"/><rect x="62" y="70" width="3" height="7" fill="#C8302B"/>`;
  if(o.logo)s+=`<rect x="60" y="44" width="12" height="5" rx="1" fill="#E8E8E8"/>`;
- if(o.k==='parka'){s+=`<rect x="54" y="118" width="32" height="26" fill="none" stroke="${sh}" stroke-width="1.5"/><rect x="114" y="118" width="32" height="26" fill="none" stroke="${sh}" stroke-width="1.5"/><path d="M54,124 H86 M114,124 H146" stroke="${sh}" stroke-width="1.5"/>`;}
+ if(o.timb){const dk=shade(c,-.42);s+=`<path d="M46,128 L86,108 L94,108 M154,128 L114,108 L106,108" fill="none" stroke="${sh}" stroke-width="1.2"/><path d="M46,140 L94,118 M154,140 L106,118" fill="none" stroke="${dk}" stroke-width="2"/><circle cx="62" cy="129" r="2" fill="${dk}"/><circle cx="138" cy="129" r="2" fill="${dk}"/><path d="M85,30 L85,${L}" stroke="${sh}" stroke-width="1.2"/><circle cx="89.5" cy="38" r="1.7" fill="${dk}"/><text x="116" y="66" font-family="Georgia,serif" font-weight="700" font-size="5.6" fill="#1E1C16">Timberland</text><circle cx="149" cy="64" r="2.2" fill="none" stroke="#1E1C16" stroke-width=".9"/>`;}
+ else if(o.k==='parka'){s+=`<rect x="54" y="118" width="32" height="26" fill="none" stroke="${sh}" stroke-width="1.5"/><rect x="114" y="118" width="32" height="26" fill="none" stroke="${sh}" stroke-width="1.5"/><path d="M54,124 H86 M114,124 H146" stroke="${sh}" stroke-width="1.5"/>`;}
  if(o.k==='harr'){s+=`<path d="M82,10 L95,32 L88,38 L72,16Z M118,10 L105,32 L112,38 L128,16Z" fill="${c}" ${ST}/><rect x="46" y="${L-8}" width="48" height="8" fill="${sh}"/><rect x="106" y="${L-8}" width="48" height="8" fill="${sh}"/>`;}
  if(o.k==='bomber'){s+=`<path d="M80,10 Q100,20 120,10" fill="none" stroke="${sh}" stroke-width="5"/><rect x="46" y="${L-8}" width="48" height="8" fill="${sh}"/><rect x="106" y="${L-8}" width="48" height="8" fill="${sh}"/>`;}
  return s;
@@ -1315,6 +1326,19 @@ function shoe2(id){
   return s;};
  return `<g transform="translate(76,0)">${g()}</g><g transform="translate(124,0) scale(-1,1)">${g()}</g>`;
 }
+/* figuritas reconocibles de los calcetines con dibujo */
+function SOCKFIG(f,p,x){
+ const D={
+  coche:`<path d="M-4.6,.6 Q-4.4,-.8 -2.4,-1 L-1.2,-2.6 H1.4 L2.4,-1 Q4.6,-.8 4.6,.6 V1.4 H-4.6Z" fill="${p[0]}"/><path d="M-.9,-2 H.9 L1.5,-1 H-1.4Z" fill="${p[1]}"/><circle cx="-2.5" cy="1.5" r="1.35" fill="${p[1]}" stroke="${p[2]}" stroke-width=".6"/><circle cx="2.5" cy="1.5" r="1.35" fill="${p[1]}" stroke="${p[2]}" stroke-width=".6"/>`,
+  moto:`<path d="M-2.8,1.3 L-1.2,-1 H1.6 L2.8,1.3 M1.6,-1 L2.2,-2.8 H3.4" stroke="${p[0]}" stroke-width="1.1" fill="none"/><path d="M-1.6,-1.2 H1.8 L.8,.7 H-.8Z" fill="${p[0]}"/><path d="M-3.4,-1.7 H-.2" stroke="${p[2]}" stroke-width="1.1"/><circle cx="-2.9" cy="1.5" r="1.4" fill="none" stroke="${p[1]}" stroke-width="1"/><circle cx="2.9" cy="1.5" r="1.4" fill="none" stroke="${p[1]}" stroke-width="1"/>`,
+  dino:`<path d="M-4.8,-2.6 H-2 Q-.9,-2.4 -.8,-1 Q1.6,-1 2.4,.4 L5,1.4 L2.2,1.7 L2,3.2 H.8 L.6,1.9 L-.6,1.9 L-.8,3.2 H-2 L-1.9,1 Q-2.6,.2 -2.5,-.7 H-4.4 L-4.8,-1.3Z" fill="${p[0]}"/><path d="M-.2,-.8 L0,.6 M1.1,-.5 L1.2,.9" stroke="${p[1]}" stroke-width=".7"/><circle cx="-3" cy="-1.9" r=".4" fill="${p[1]}"/>`,
+  ardilla:`<path d="M.8,2.6 Q4.6,2.8 4.2,-.6 Q4,-3.2 2,-2.8 Q3.2,-1.6 2,-.4 Q.9,.8 .8,2.6Z" fill="${p[1]}"/><path d="M-2.8,-2.4 L-2.2,-3.2 L-1.7,-2.4 Q-.7,-2 -.9,-1 Q1.4,0 1.2,2.8 H-2 L-1.7,1.6 Q-2.5,.6 -2,-.6 Q-3.5,-.7 -3.6,-1.4Z" fill="${p[0]}"/>`,
+  maletin:`<path d="M-1.6,-1.6 Q0,-4 1.6,-1.6" stroke="${p[0]}" stroke-width="1" fill="none"/><rect x="-3.8" y="-1.8" width="7.6" height="5" rx=".8" fill="${p[0]}"/><circle r="1.6" cy=".7" fill="${p[1]}"/><path d="M0,-.3 V1.7 M-1,.7 H1" stroke="${p[2]}" stroke-width=".8"/>`,
+  jeringa:`<g transform="rotate(38)"><path d="M-5.4,0 H-2.8" stroke="#1A1A1A" stroke-width=".6"/><rect x="-2.8" y="-1.2" width="5.2" height="2.4" fill="${p[1]}" stroke="${p[0]}" stroke-width=".7"/><rect x="-2.8" y="-1.2" width="1.8" height="2.4" fill="${p[0]}"/><path d="M2.4,0 H4.2 M4.2,-1.2 V1.2" stroke="${p[0]}" stroke-width=".9"/></g>`,
+  pastilla:`<g transform="rotate(-40)"><rect x="-1.9" y="-.9" width="3.8" height="1.8" rx=".9" fill="${p[1]}"/><path d="M0,-.9 H1 A.9,.9 0 0 1 1,.9 H0Z" fill="${p[0]}"/></g>`};
+ const L=f==='jeringa'?[['jeringa',6.5,258.5],['maletin',17.5,259],['pastilla',11,265.5],['jeringa',18,266.5]]:[[f,6.4,257.6],[f,17.6,258],[f,12,265.6]];
+ return L.map(([n,dx,dy])=>`<g transform="translate(${x+dx},${dy})">${D[n]}</g>`).join('');
+}
 function sock2(id){
  const k=info('k',id);
  if(k.none)return '';
@@ -1327,7 +1351,8 @@ function sock2(id){
   if(k.pat==='dots')[[6,256],[15,259],[9,264],[19,266],[3,268],[17,253]].forEach(([dx,dy],i)=>{s+=`<circle cx="${x+dx}" cy="${dy}" r="1.7" fill="${P2[i%P2.length]}"/>`;});
   if(k.pat==='micro'){let i=0;for(let r=0;r<4;r++)for(let c=0;c<5;c++){s+=`<circle cx="${x+3+c*4.5+(r%2)*2.2}" cy="${254+r*4.3}" r="1" fill="${P2[i++%P2.length]}"/>`;}}
   if(k.pat==='big')[[6,257,3.4],[17,256,3],[11,265,3.2],[20,266,2.6]].forEach(([dx,dy,r],i)=>{s+=`<circle cx="${x+dx}" cy="${dy}" r="${r}" fill="${P2[i%P2.length]}"/>`;});
-  if(k.pat==='motif')[[5,256],[16,255],[10,263],[19,266],[4,267]].forEach(([dx,dy],i)=>{s+=`<path d="M${x+dx},${dy-2.2} l2.2,2.2 l-2.2,2.2 l-2.2,-2.2Z" fill="${P2[i%P2.length]}"/>`;});
+  if(k.fig)s+=SOCKFIG(k.fig,P2,x);
+  else if(k.pat==='motif')[[5,256],[16,255],[10,263],[19,266],[4,267]].forEach(([dx,dy],i)=>{s+=`<path d="M${x+dx},${dy-2.2} l2.2,2.2 l-2.2,2.2 l-2.2,-2.2Z" fill="${P2[i%P2.length]}"/>`;});
   if(k.pat==='logo')s+=`<circle cx="${x+12}" cy="262" r="2" fill="${P2[0]}"/>`;
   if(k.pat==='stripes')P2.concat(P2).slice(0,5).forEach((c,i)=>{s+=`<rect x="${x}" y="${252+i*3.6}" width="24" height="2" fill="${c}"/>`;});
   if(k.pat==='lattice'){s+=`<path d="M${x},254 L${x+12},266 L${x+24},254 M${x},266 L${x+12},254 L${x+24},266" stroke="${P2[0]}" stroke-width="1" stroke-dasharray="1.2 1.2" fill="none"/>`;}
@@ -1402,7 +1427,7 @@ function groupsOf(v){
   b:[['Camisetas',[...TEES,...cu(['camiseta'])]],['Polos',[...POLOS,...cu(['polo'])]],['Camisas',[...SHIRTS,...cu(['camisa','camisalino'])]]],
   m:[['Sudaderas con capucha',[...HOODS,'hAbercrombie',...cu(['capucha'])]],['Sudaderas y polos-sudadera',[...SWEATS,'sudSolera','sudMakarthy',...cu(['sudadera'])]],['Jerséis de punto',[...KNITS,...cu(['jersey'])]],['Media cremallera',[...ZIPS,...cu(['cremallera'])]],['Chaquetas de punto',JACKS],['Camisas y polos de manga larga',PSHIRTS]],
   c:[['Abrigos',[...COATS,'napa',...cu(['abrigo','acolchada'])]],['Abrigos de vestir',[...DRESSCOATS,...cu(['abrigovestir'])]],['Entretiempo',[...MIDSEASON,...cu(['cazadora'])]],['Chalecos',[...VESTS,...cu(['chaleco'])]]],
-  s:[['Zapatos',['anteMarron','anteMarino','nauticos','mocasin','oxford','oxfordNeg',...cu(['zapato','mocasines'])]],['Botines y caña alta',['botines','blazer',...cu(['botin'])]],['Terraza y lona',['sl72','spNeg','gazelle','spGris','superga',...cu(['zapatilla'])]],['Running',['nb327','nb2002','vomero','nikeGris',...cu(['running'])]],['Verano',[...SUMMERSH,...cu(['alpargata','sandalia'])]]],
+  s:[['Zapatos',['anteMarron','anteMarino','anteVerde','nauticos','mocasin','oxford','oxfordNeg',...cu(['zapato','mocasines'])]],['Botines y caña alta',['botines','blazer',...cu(['botin'])]],['Terraza y lona',['sl72','spNeg','gazelle','spGris','superga',...cu(['zapatilla'])]],['Running',['nb327','nb2002','vomero','nikeGris',...cu(['running'])]],['Verano',[...SUMMERSH,...cu(['alpargata','sandalia'])]]],
   k:[...KGROUPS.map(g=>[g,Object.keys(SK).filter(id=>SK[id].g===g)]),['Añadidos por ti',cu(['calcetin'])]],
   w:[['Piel',['beMarron','beNegro','beCuero','beAnte',...cu(['cinturon'])]],['Trenzados y de tela',['beTrenz',...cu(['cinturontr'])]],['Sin cinturón',['none']]]
  };
@@ -1411,14 +1436,14 @@ function groupsOf(v){
 
 /* ---------- Valoración 0–100 ---------- */
 const PFAM={dustin:'denim',denim:'denim',negro:'negro',wrangler:'denim',levis:'denimclaro',levisB:'denimclaro',leeClaro:'denimclaro',dustinClaro:'denimclaro',grisaceo:'denimclaro',leeGris:'gris',cMarino:'marino',cCamel:'camel',cBeige:'beige',cCrudo:'crema',cAcero:'azul',cGris:'gris'};
-const SFAM={anteMarron:'marron',anteMarino:'marino',nauticos:'marron',mocasin:'burdeos',oxford:'marron',oxfordNeg:'negro',espMar:'marino',espBeige:'beige',espOliva:'oliva',zueco:'camel',nwAzul:'azul',botines:'marron',blazer:'oliva',sl72:'burdeos',spNeg:'negro',gazelle:'marino',spGris:'gris',superga:'negro',nb327:'crema',nb2002:'gris',vomero:'gris',nikeGris:'gris'};
+const SFAM={anteMarron:'marron',anteMarino:'marino',anteVerde:'oliva',nauticos:'marron',mocasin:'burdeos',oxford:'marron',oxfordNeg:'negro',espMar:'marino',espBeige:'beige',espOliva:'oliva',zueco:'camel',nwAzul:'azul',botines:'marron',blazer:'oliva',sl72:'burdeos',spNeg:'negro',gazelle:'marino',spGris:'gris',superga:'negro',nb327:'crema',nb2002:'gris',vomero:'gris',nikeGris:'gris'};
 const KFAM=Object.fromEntries(Object.entries(SK).map(([k,o])=>[k,o.fam||null]));
 const ACC=new Set(['burdeos','verde','oliva','coral','rojo','rosa','lila','menta','salvia','malva','indigo','azul','petroleo','mostaza']);
 const EARTH=new Set(['camel','marron','crema','beige','burdeos','oliva','verde','mostaza']);
 const COLD=new Set(['indigo','azul','lila','rosa','menta','coral','petroleo','malva','salvia']);
 const PAIRS={'marino|camel':6,'blanco|antracita':3,'blanco|negro':2,'azulclaro|antracita':3,'azulclaro|gris':2,'marino|beige':5,'marino|gris':3,'marino|blanco':3,'burdeos|gris':4,'burdeos|marino':4,'burdeos|denim':3,'verde|camel':5,'verde|beige':4,'verde|gris':3,'azulclaro|marino':4,'azulclaro|camel':4,'azulclaro|beige':3,'crema|camel':5,'crema|denim':4,'crema|marino':4,'blanco|denim':3,'blanco|denimclaro':2,'lila|gris':3,'malva|denim':4,'oliva|denim':3,'oliva|crema':4,'camel|negro':4,'camel|denim':3,'coral|marino':4,'rosa|gris':3,'rosa|marino':3,'marron|crema':3,'gris|negro':2,'oliva|blanco':3,'oliva|negro':3,'oliva|marino':3,'mostaza|marino':5,'mostaza|gris':4,'beige|blanco':3,'marron|azulclaro':4,'marron|gris':3,'marron|denim':3,'marron|blanco':3,'marron|beige':3,'azulclaro|beige':3};
 const pairBonus=(a,b)=>PAIRS[a+'|'+b]||PAIRS[b+'|'+a]||0;
-const GOODSHOE={sl72:['cCamel','dustin','denim','negro','leeGris'],mocasin:['cCamel','cBeige','cGris','cMarino','cAcero','v_vestBe'],oxford:['cMarino','cGris','v_vestBe','negro'],oxfordNeg:['cGris','cMarino','negro','v_vestBe'],anteMarron:['cMarino','cGris','cAcero','dustin','denim','negro'],anteMarino:['cCamel','cBeige','cGris','cCrudo','v_vestBe'],nauticos:['cBeige','cCamel','cCrudo','cAcero','cMarino'],botines:['dustin','denim','negro','leeGris','cCamel'],blazer:['dustin','denim','negro','leeGris','cBeige'],gazelle:['levis','levisB','leeClaro','dustinClaro','grisaceo','cCamel','cBeige'],spNeg:['cCamel','leeGris','levis','leeClaro','wrangler'],spGris:['dustin','denim','negro','cMarino'],nb327:['dustin','denim','cMarino'],nb2002:['levis','leeClaro','dustinClaro','leeGris'],vomero:['dustin','denim','negro','leeGris'],nikeGris:['levis','leeClaro','dustin','denim'],superga:['leeGris','cCamel','wrangler']};
+const GOODSHOE={sl72:['cCamel','dustin','denim','negro','leeGris'],mocasin:['cCamel','cBeige','cGris','cMarino','cAcero','v_vestBe'],oxford:['cMarino','cGris','v_vestBe','negro'],oxfordNeg:['cGris','cMarino','negro','v_vestBe'],anteMarron:['cMarino','cGris','cAcero','dustin','denim','negro'],anteMarino:['cCamel','cBeige','cGris','cCrudo','v_vestBe'],anteVerde:['cBeige','cCrudo','cMarino','dustin','denim','negro'],nauticos:['cBeige','cCamel','cCrudo','cAcero','cMarino'],botines:['dustin','denim','negro','leeGris','cCamel'],blazer:['dustin','denim','negro','leeGris','cBeige'],gazelle:['levis','levisB','leeClaro','dustinClaro','grisaceo','cCamel','cBeige'],spNeg:['cCamel','leeGris','levis','leeClaro','wrangler'],spGris:['dustin','denim','negro','cMarino'],nb327:['dustin','denim','cMarino'],nb2002:['levis','leeClaro','dustinClaro','leeGris'],vomero:['dustin','denim','negro','leeGris'],nikeGris:['levis','leeClaro','dustin','denim'],superga:['leeGris','cCamel','wrangler']};
 /* Zapatillas running con sus colores reales */
 Object.assign(S.nb2002,{n:'New Balance 2002R gris topo',c:'#7A736B',s:'#E3D8C0',st:'#26344F'});
 Object.assign(S.vomero,{n:'Nike Vomero 5 gris frío',c:'#8E9196',s:'#F5F5F3',st:'#FFFFFF'});
@@ -1591,14 +1616,14 @@ function scoreOf(o,vars,opts){
  if(wxs.has('lluvia')){
   if(has('p')&&o.p){const lightChino=isCU(o.p)?(CU[o.p].type==='chino'&&lum(info('p',o.p).c)>.55):['cCrudo','cBeige'].includes(o.p);if(lightChino)add(-10,'Chino claro: con lluvia se mancha');}
   if(has('c')&&has('m')&&o.c&&o.c!=='none'&&o.m){
-   const hoodC=['parka','tnfP'].includes(o.c);
+   const hoodC=['parka','timber','tnfP'].includes(o.c);
    const tmm=topType('m',o.m);
    if(!hoodC&&tmm==='hoodie')add(5,'Abrigo sin capucha: la sudadera con capucha te cubre la cabeza');
    else if(hoodC&&['sweat','polosweat','hzip'].includes(tmm))add(5,'El abrigo ya lleva capucha: mejor sudadera sin capucha');
    else if(hoodC&&tmm==='hoodie')add(-4,'Dos capuchas juntas: sobran');
   }
  }
- if(wxs.has('lluvia')&&has('c')&&o.c&&o.c!=='none'){if(['tnfP','tnfN','hh','napa','parka','gabardina'].includes(o.c)||(isCU(o.c)&&['tech','anorak','parka'].includes(CU[o.c].k)))add(6,'Abrigo que aguanta la lluvia');else add(-4,'Este abrigo no protege bien de la lluvia');}
+ if(wxs.has('lluvia')&&has('c')&&o.c&&o.c!=='none'){if(['tnfP','tnfN','hh','napa','parka','timber','gabardina'].includes(o.c)||(isCU(o.c)&&['tech','anorak','parka'].includes(CU[o.c].k)))add(6,'Abrigo que aguanta la lluvia');else add(-4,'Este abrigo no protege bien de la lluvia');}
  if(wxs.has('frio')&&has('c')&&['parka'].includes(isCU(o.c)?CU[o.c].k:CO[o.c].k))add(3,'Bien abrigado para el frío');
  if(!(opts&&opts.noPref))prefTerm(o,vars,add);
  why.forEach(([d])=>s+=d);
@@ -2422,7 +2447,7 @@ document.addEventListener('change',e=>{
 });
 
 </script>
-<p class="ver" style="text-align:center;font:400 11px ui-monospace,monospace;color:#8A90A0;margin:8px 0 24px">Versión 22 nov · 17:05</p>
+<p class="ver" style="text-align:center;font:400 11px ui-monospace,monospace;color:#8A90A0;margin:8px 0 24px">Versión 23 dic · 21:15</p>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});});}
 </script>
