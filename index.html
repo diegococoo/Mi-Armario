@@ -587,6 +587,7 @@ const NM={
  zipIndigo:{n:'Jersey media cremallera índigo',t:'hzip',c:'#5C6890',fam:'indigo',fz:3,zc:'#6E4A30'},
  zipRL:{n:'Media cremallera Ralph Lauren',t:'hzip',c:'#1F2A55',fam:'marino',fz:3,zc:'#8A5A30'},
  zipLav:{n:'Sudadera cremallera marino lavado',t:'hzip',c:'#2C3A5E',fam:'marino',fz:2,zc:'#A9CBEB'},
+ zipLac:{n:'Media cremallera burdeos Lacoste',t:'hzip',c:'#552032',fam:'burdeos',fz:2,zc:'#CFC9C0',mark:'#5E8C3A'},
  knitAntra:{n:'Jersey Spagnolo antracita',t:'knit',c:'#353C4A',fam:'antracita',fz:3},
  knitGanso:{n:'Jersey El Ganso con coderas',t:'knit',c:'#1F2A4F',fam:'marino',fz:3,elbow:1},
  knitSPG:{n:'Jersey Spagnolo SPG con coderas',t:'knit',c:'#25336A',fam:'marino',fz:2,elbow:1,txt:'SPG'},
@@ -836,7 +837,7 @@ const SHIRTS=Object.keys(SH);
 const HOODS=Object.keys(T).filter(k=>T[k].t==='hoodie');
 const SWEATS=Object.keys(T).filter(k=>['sweat','polosweat','zip'].includes(T[k].t));
 const KNITS=['knitAntra','knitGanso','knitSPG','knitPico'];
-const ZIPS=['zipMar','zipIndigo','zipRL','zipLav'];
+const ZIPS=['zipLac','zipMar','zipIndigo','zipRL','zipLav'];
 const JACKS=['cardi','burb'];
 const PSHIRTS=['psRosa','psSalvia','psGant'];
 const COATS=['parka','timber','hh','tnfP','tnfN'];
@@ -1214,6 +1215,7 @@ function midDraw(o){
  if(o.t==='knit')s+=`<path d="M82,14 Q100,31 118,14" fill="none" stroke="${sh}" stroke-width="6"/>`;
  if(o.t==='hzip'){const zc=o.zc||shade(c,.45);s+=`<path d="M80,13 Q100,1 120,13 L118,17 Q100,8 82,17Z" fill="${sh}" ${ST}/><path d="M82,14 L100,64 L118,14" fill="none" stroke="${zc}" stroke-width="2.2" stroke-linejoin="round"/><rect x="97.5" y="62" width="5" height="7" rx="1" fill="${zc}"/>`;}
  s+=`<rect x="50" y="127" width="100" height="7" fill="${sh}"/>`;
+ if(o.mark)s+=`<rect x="122" y="57" width="11" height="5" rx="2.2" fill="${o.mark}" stroke="#F2F0EA" stroke-width="1"/>`;
  if(o.elbow)s+=`<ellipse cx="27" cy="96" rx="5" ry="9" transform="rotate(12 27 96)" fill="#5A3B28"/><ellipse cx="173" cy="96" rx="5" ry="9" transform="rotate(-12 173 96)" fill="#5A3B28"/>`;
  if(o.txt)s+=`<text x="100" y="88" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="28" fill="${shade(c,.14)}">${o.txt}</text>`;
  return s;
@@ -2447,7 +2449,7 @@ document.addEventListener('change',e=>{
 });
 
 </script>
-<p class="ver" style="text-align:center;font:400 11px ui-monospace,monospace;color:#8A90A0;margin:8px 0 24px">Versión 23 dic · 21:15</p>
+<p class="ver" style="text-align:center;font:400 11px ui-monospace,monospace;color:#8A90A0;margin:8px 0 24px">Versión 29 dic · 16:25</p>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});});}
 </script>
