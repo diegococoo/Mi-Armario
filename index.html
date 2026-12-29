@@ -1427,7 +1427,7 @@ function groupsOf(v){
  const G0={
   p:[['Vaqueros oscuros y gris',['dustin','denim','negro','wrangler','leeGris',...cu(['vaquero'])]],['Vaqueros claros (de más claro a más oscuro)',['levisB','grisaceo','dustinClaro','levis','leeClaro']],['Chinos',['cMarino','cCamel','cBeige','cCrudo','cAcero','cGris',...cu(['chino'])]],['De vestir',cu(['vestir'])],['Cargos',cu(['cargo'])],['Lino',cu(['lino'])],['Bermudas',cu(['bermuda'])]],
   b:[['Camisetas',[...TEES,...cu(['camiseta'])]],['Polos',[...POLOS,...cu(['polo'])]],['Camisas',[...SHIRTS,...cu(['camisa','camisalino'])]]],
-  m:[['Sudaderas con capucha',[...HOODS,'hAbercrombie',...cu(['capucha'])]],['Sudaderas y polos-sudadera',[...SWEATS,'sudSolera','sudMakarthy',...cu(['sudadera'])]],['Jerséis de punto',[...KNITS,...cu(['jersey'])]],['Media cremallera',[...ZIPS,...cu(['cremallera'])]],['Chaquetas de punto',JACKS],['Camisas y polos de manga larga',PSHIRTS]],
+  m:[['Sudaderas con capucha',[...HOODS,'hAbercrombie',...cu(['capucha'])]],['Sudaderas sin capucha',[...SWEATS,'sudSolera','sudMakarthy',...cu(['sudadera'])].filter(id=>topType('m',id)!=='polosweat')],['Polos-sudadera',[...SWEATS,...cu(['sudadera'])].filter(id=>topType('m',id)==='polosweat')],['Jerséis de punto',[...KNITS,...cu(['jersey'])]],['Media cremallera',[...ZIPS,...cu(['cremallera'])]],['Chaquetas de punto',JACKS],['Camisas y polos de manga larga',PSHIRTS]],
   c:[['Abrigos',[...COATS,'napa',...cu(['abrigo','acolchada'])]],['Abrigos de vestir',[...DRESSCOATS,...cu(['abrigovestir'])]],['Entretiempo',[...MIDSEASON,...cu(['cazadora'])]],['Chalecos',[...VESTS,...cu(['chaleco'])]]],
   s:[['Zapatos',['anteMarron','anteMarino','anteVerde','nauticos','mocasin','oxford','oxfordNeg',...cu(['zapato','mocasines'])]],['Botines y caña alta',['botines','blazer',...cu(['botin'])]],['Terraza y lona',['sl72','spNeg','gazelle','spGris','superga',...cu(['zapatilla'])]],['Running',['nb327','nb2002','vomero','nikeGris',...cu(['running'])]],['Verano',[...SUMMERSH,...cu(['alpargata','sandalia'])]]],
   k:[...KGROUPS.map(g=>[g,Object.keys(SK).filter(id=>SK[id].g===g)]),['Añadidos por ti',cu(['calcetin'])]],
@@ -2449,7 +2449,7 @@ document.addEventListener('change',e=>{
 });
 
 </script>
-<p class="ver" style="text-align:center;font:400 11px ui-monospace,monospace;color:#8A90A0;margin:8px 0 24px">Versión 29 dic · 16:25</p>
+<p class="ver" style="text-align:center;font:400 11px ui-monospace,monospace;color:#8A90A0;margin:8px 0 24px">Versión 29 dic · 16:30</p>
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});});}
 </script>
